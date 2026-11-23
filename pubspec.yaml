@@ -1,0 +1,19 @@
+name: quinones_mobprog
+description: A Flutter newsfeed application.
+publish_to: 'none'
+version: 0.1.0
+environment:
+ sdk: '>=3.10.1 <4.0.0'
+dependencies:
+ flutter:
+   sdk: flutter
+ flutter_screenutil: ^5.9.3
+ provider: ^6.1.5
+dev_dependencies:
+ flutter_test:
+   sdk: flutter
+ flutter_lints: ^6.0.0
+flutter:
+ uses-material-design: true
+ assets:
+   - assets/images/
