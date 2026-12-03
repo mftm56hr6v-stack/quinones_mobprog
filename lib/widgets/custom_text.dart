@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../constants.dart';
+
 class CustomText extends StatelessWidget {
   final String text;
   final double fontSize;
@@ -11,7 +13,7 @@ class CustomText extends StatelessWidget {
     super.key,
     required this.text,
     this.fontSize = 14,
-    this.color = Colors.black,
+    this.color = AppColors.white,
     this.fontWeight = FontWeight.normal,
     this.maxLines,
   });

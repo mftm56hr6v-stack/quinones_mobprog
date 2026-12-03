@@ -47,12 +47,15 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: Colors.white,
+      color: AppColors.surface,
       margin: const EdgeInsets.only(bottom: 10),
       elevation: 0,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: AppColors.lightGrey, width: 0.8),
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -66,7 +69,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                       ? NetworkImage(widget.profileImage!)
                       : null,
                   child: widget.profileImage == null
-                      ? const Icon(Icons.person)
+                      ? const Icon(Icons.person, color: AppColors.grey)
                       : null,
                 ),
                 const SizedBox(width: 10),
@@ -177,7 +180,8 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
               children: [
                 const CircleAvatar(
                   radius: 16,
-                  child: Icon(Icons.person, size: 18),
+                  backgroundColor: AppColors.lightGrey,
+                  child: Icon(Icons.person, size: 18, color: AppColors.grey),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
