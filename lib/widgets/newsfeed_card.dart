@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsfeedCard extends StatelessWidget {
+class NewsfeedCard extends StatefulWidget {
   final String name;
   final String date;
   final String post;
@@ -24,6 +24,27 @@ class NewsfeedCard extends StatelessWidget {
   });
 
   @override
+  State<NewsfeedCard> createState() => _NewsfeedCardState();
+}
+
+class _NewsfeedCardState extends State<NewsfeedCard> {
+  late int _likes;
+  bool _isLiked = false;
+  final FocusNode _commentFocusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    _likes = widget.likes;
+  }
+
+  @override
+  void dispose() {
+    _commentFocusNode.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Card(
       color: Colors.white,
@@ -41,10 +62,12 @@ class NewsfeedCard extends StatelessWidget {
                 CircleAvatar(
                   radius: 22,
                   backgroundColor: AppColors.lightGrey,
-                  backgroundImage: profileImage != null
-                      ? NetworkImage(profileImage!)
+                  backgroundImage: widget.profileImage != null
+                      ? NetworkImage(widget.profileImage!)
                       : null,
-                  child: profileImage == null ? const Icon(Icons.person) : null,
+                  child: widget.profileImage == null
+                      ? const Icon(Icons.person)
+                      : null,
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -52,12 +75,12 @@ class NewsfeedCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       CustomText(
-                        text: name,
+                        text: widget.name,
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
                       ),
                       CustomText(
-                        text: date,
+                        text: widget.date,
                         color: AppColors.grey,
                         fontSize: 12,
                       ),
@@ -71,14 +94,14 @@ class NewsfeedCard extends StatelessWidget {
             const SizedBox(height: 12),
 
             // Post description
-            CustomText(text: post, fontSize: 14),
+            CustomText(text: widget.post, fontSize: 14),
 
             // Optional post image
-            if (imageUrl != null && imageUrl!.isNotEmpty) ...[
+            if (widget.imageUrl != null && widget.imageUrl!.isNotEmpty) ...[
               const SizedBox(height: 12),
-              imageUrl!.startsWith('http')
+              widget.imageUrl!.startsWith('http')
                   ? Image.network(
-                      imageUrl!,
+                      widget.imageUrl!,
                       width: double.infinity,
                       height: 200,
                       fit: BoxFit.cover,
@@ -90,7 +113,7 @@ class NewsfeedCard extends StatelessWidget {
                       },
                     )
                   : Image.asset(
-                      imageUrl!,
+                      widget.imageUrl!,
                       width: double.infinity,
                       height: 200,
                       fit: BoxFit.cover,
@@ -109,13 +132,13 @@ class NewsfeedCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 5),
                 CustomText(
-                  text: likes.toString(),
+                  text: _likes.toString(),
                   color: AppColors.grey,
                   fontSize: 12,
                 ),
                 const Spacer(),
                 CustomText(
-                  text: '$comments comments',
+                  text: '${widget.comments} comments',
                   color: AppColors.grey,
                   fontSize: 12,
                 ),
@@ -124,13 +147,26 @@ class NewsfeedCard extends StatelessWidget {
 
             const Divider(height: 20),
 
-            // Like, Comment, Share buttons
+            // Like and comment actions
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                _actionButton(Icons.thumb_up_alt_outlined, 'Like'),
-                _actionButton(Icons.comment_outlined, 'Comment'),
-                _actionButton(Icons.share_outlined, 'Share'),
+                NewsfeedActionButton(
+                  icon: _isLiked ? Icons.thumb_up : Icons.thumb_up_alt_outlined,
+                  label: 'Like',
+                  isSelected: _isLiked,
+                  onPressed: () {
+                    setState(() {
+                      _isLiked = !_isLiked;
+                      _likes += _isLiked ? 1 : -1;
+                    });
+                  },
+                ),
+                NewsfeedActionButton(
+                  icon: Icons.comment_outlined,
+                  label: 'Comment',
+                  onPressed: () => _commentFocusNode.requestFocus(),
+                ),
               ],
             ),
 
@@ -146,6 +182,7 @@ class NewsfeedCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: TextField(
+                    focusNode: _commentFocusNode,
                     decoration: InputDecoration(
                       hintText: 'Write a comment...',
                       filled: true,
@@ -168,19 +205,32 @@ class NewsfeedCard extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _actionButton(IconData icon, String label) {
-    return Row(
-      children: [
-        Icon(icon, color: AppColors.grey, size: 18),
-        const SizedBox(width: 5),
-        CustomText(
-          text: label,
-          color: AppColors.grey,
-          fontWeight: FontWeight.w600,
-          fontSize: 12,
-        ),
-      ],
+class NewsfeedActionButton extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final bool isSelected;
+  final VoidCallback onPressed;
+
+  const NewsfeedActionButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+    this.isSelected = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton.icon(
+      onPressed: onPressed,
+      icon: Icon(icon, size: 18),
+      label: Text(label),
+      style: TextButton.styleFrom(
+        foregroundColor: isSelected ? AppColors.facebookBlue : AppColors.grey,
+        textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
+      ),
     );
   }
 }
