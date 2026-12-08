@@ -21,17 +21,22 @@ class MyApp extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           scrollBehavior: const _CleanScrollBehavior(),
-          title: 'Facebook',
+          title: 'Q Connect',
           theme: ThemeData(
             useMaterial3: false,
-            primaryColor: AppColors.facebookBlue,
-            colorScheme: ColorScheme.fromSwatch(
-              primarySwatch: Colors.blue,
-            ).copyWith(primary: AppColors.facebookBlue),
+            fontFamily: 'Inter',
+            brightness: Brightness.dark,
+            primaryColor: AppColors.brandPrimary,
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: AppColors.brandPrimary,
+              brightness: Brightness.dark,
+            ).copyWith(primary: AppColors.brandPrimary),
             scaffoldBackgroundColor: AppColors.background,
+            dividerColor: AppColors.border,
             appBarTheme: const AppBarTheme(
-              backgroundColor: AppColors.white,
-              elevation: 1,
+              backgroundColor: AppColors.background,
+              foregroundColor: AppColors.textPrimary,
+              elevation: 0,
             ),
           ),
           initialRoute: '/home',

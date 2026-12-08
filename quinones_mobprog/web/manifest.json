@@ -1,11 +1,11 @@
 {
-    "name": "surname_mobprog",
-    "short_name": "surname_mobprog",
+    "name": "Q Connect",
+    "short_name": "QConnect",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FFFFFF",
+    "theme_color": "#FF1744",
+    "description": "Q Connect app",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -33,8 +33,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
     Post(
       authorName: 'Lance Quinones',
       date: 'November 30, 2026',
-      text:
-          'This is Lansssss!',
+      text: 'This is Lansssss!',
       likes: 100,
       comments: 0,
       profileImageAsset: 'assets/images/pfp1.png',
@@ -43,12 +42,81 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
     Post(
       authorName: 'Postor Arjay',
       date: 'December 1, 2026',
-      text:
-          'FS Lamborgini urus!',
+      text: 'FS Lamborgini urus!',
       likes: 200,
       comments: 0,
       profileImageAsset: 'assets/images/pfp2.png',
       imageAsset: 'assets/images/post_image.png',
+    ),
+    Post(
+      authorName: 'Drake',
+      date: 'December 2, 2026',
+      text:
+          'I just apologized to my refrigerator for opening it 17 times like something new was gonna spawn.',
+      likes: 48,
+      comments: 6,
+      profileImageAsset: 'assets/images/drake.png',
+    ),
+    Post(
+      authorName: 'Playboi Carti',
+      date: 'December 3, 2026',
+      text: 'my mom said clean my room so i moved to another room',
+      likes: 73,
+      comments: 12,
+      profileImageAsset: 'assets/images/carti.png',
+    ),
+    Post(
+      authorName: 'Kanye West',
+      date: 'December 4, 2026',
+      text:
+          "I argued with my GPS today. It said turn left. I said don't tell me what to do.",
+      likes: 35,
+      comments: 9,
+      profileImageAsset: 'assets/images/kanye.png',
+    ),
+    Post(
+      authorName: 'Travis Scott',
+      date: 'December 5, 2026',
+      text:
+          "bro I waved back at someone who wasn't waving at me. I'm moving countries.",
+      likes: 91,
+      comments: 4,
+      profileImageAsset: 'assets/images/travis.png',
+    ),
+    Post(
+      authorName: 'The Weeknd',
+      date: 'December 6, 2026',
+      text:
+          'I put my phone on airplane mode and threw it in the air. Now what.',
+      likes: 62,
+      comments: 8,
+      profileImageAsset: 'assets/images/theweekend.png',
+    ),
+    Post(
+      authorName: 'Justin Bieber',
+      date: 'December 7, 2026',
+      text: 'I sneezed so hard I saw my ancestors. They said go to sleep.',
+      likes: 27,
+      comments: 3,
+      profileImageAsset: 'assets/images/justin.png',
+    ),
+    Post(
+      authorName: 'Bruno Mars',
+      date: 'December 8, 2026',
+      text:
+          "I accidentally made eye contact with a pigeon and now we're both uncomfortable.",
+      likes: 106,
+      comments: 15,
+      profileImageAsset: 'assets/images/bruno.png',
+    ),
+    Post(
+      authorName: 'Ariana Grande',
+      date: 'December 9, 2026',
+      text:
+          "I said I was going to bed early. Anyway, it's 3 AM and I'm reorganizing my entire life.",
+      likes: 54,
+      comments: 7,
+      profileImageAsset: 'assets/images/ariana.png',
     ),
   ];
 

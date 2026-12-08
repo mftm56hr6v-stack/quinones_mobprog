@@ -22,13 +22,8 @@ flutter:
   assets:
     - assets/icons/
     - assets/images/
-  # Fonts are optional. The font files are NOT included in this
-  # boilerplate, so this block is commented out. To use them, add
-  # your font files to assets/fonts/ and uncomment these lines.
-  # fonts:
-  #   - family: Klavika
-  #     fonts:
-  #       - asset: assets/fonts/KlavikaBoldBold.otf
-  #   - family: Frutiger
-  #     fonts:
-  #       - asset: assets/fonts/FrutigerLTStd-Roman.otf
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Variable.ttf
+          weight: 400

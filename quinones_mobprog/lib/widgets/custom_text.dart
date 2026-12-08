@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../constants.dart';
 
 // A small reusable text widget.
 // Use it anywhere you need the same text style, instead of writing
@@ -11,7 +12,7 @@ class CustomText extends StatelessWidget {
     required this.text,
     this.fontSize = 15,
     this.fontWeight = FontWeight.normal,
-    this.color = Colors.black,
+    this.color = AppColors.textPrimary,
   });
 
   final String text;
