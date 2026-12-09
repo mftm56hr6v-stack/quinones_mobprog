@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
+import 'app_image.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatefulWidget {
-  const NewsFeedCard({
+class PostCard extends StatefulWidget {
+  const PostCard({
     super.key,
     required this.authorName,
     required this.date,
     required this.text,
     required this.likes,
     required this.comments,
-    this.profileImageAsset,
-    this.imageAsset,
+    this.profileImage,
+    this.image,
     required this.onLike,
     required this.onUnlike,
     required this.onComment,
@@ -23,17 +24,17 @@ class NewsFeedCard extends StatefulWidget {
   final String text;
   final int likes;
   final int comments;
-  final String? profileImageAsset;
-  final String? imageAsset;
+  final String? profileImage;
+  final String? image;
   final VoidCallback onLike;
   final VoidCallback onUnlike;
   final VoidCallback onComment;
 
   @override
-  State<NewsFeedCard> createState() => _NewsFeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsFeedCardState extends State<NewsFeedCard> {
+class _PostCardState extends State<PostCard> {
   bool _liked = false;
   final TextEditingController _commentController = TextEditingController();
   final FocusNode _commentFocusNode = FocusNode();
@@ -92,12 +93,14 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                       CircleAvatar(
                         radius: 20.r,
                         backgroundColor: AppColors.lightGrey,
-                        backgroundImage: widget.profileImageAsset == null
-                            ? null
-                            : AssetImage(widget.profileImageAsset!),
-                        child: widget.profileImageAsset == null
-                            ? const Icon(Icons.person, color: AppColors.grey)
-                            : null,
+                        child: ClipOval(
+                          child: AppImage(
+                            source: widget.profileImage,
+                            width: 40.r,
+                            height: 40.r,
+                            fallbackIcon: Icons.person,
+                          ),
+                        ),
                       ),
                       SizedBox(width: 10.w),
                       Expanded(
@@ -122,27 +125,16 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                   ),
                   SizedBox(height: 12.h),
                   CustomText(text: widget.text, fontSize: 16),
-                  if (widget.imageAsset != null) ...[
+                  if (widget.image != null) ...[
                     SizedBox(height: 12.h),
                     ClipRRect(
                       borderRadius: BorderRadius.circular(8.r),
-                      child: Image.asset(
-                        widget.imageAsset!,
+                      child: AppImage(
+                        source: widget.image,
                         width: double.infinity,
                         height: 200.h,
                         fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Container(
-                            width: double.infinity,
-                            height: 200.h,
-                            color: AppColors.lightGrey,
-                            alignment: Alignment.center,
-                            child: const CustomText(
-                              text: 'Post image unavailable',
-                              color: AppColors.grey,
-                            ),
-                          );
-                        },
+                        fallbackIcon: Icons.broken_image,
                       ),
                     ),
                   ],

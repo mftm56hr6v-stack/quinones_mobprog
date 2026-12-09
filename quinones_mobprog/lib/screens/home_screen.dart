@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
+import 'profile_screen.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
 
@@ -22,16 +23,7 @@ class _HomeScreenState extends State<HomeScreen> {
   static const List<Widget> _pages = <Widget>[
     NewsFeedScreen(),
     NotificationScreen(),
-    Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.account_circle, size: 72, color: AppColors.brandPrimary),
-          SizedBox(height: 8),
-          Text('Your profile'),
-        ],
-      ),
-    ),
+    ProfileScreen(),
   ];
 
   void _onItemTapped(int index) {

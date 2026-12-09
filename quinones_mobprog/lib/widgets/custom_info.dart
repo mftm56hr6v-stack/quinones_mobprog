@@ -2,19 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
+import 'app_image.dart';
 import 'custom_text.dart';
 
-class Notification extends StatelessWidget {
-  const Notification({
+class CustomInfo extends StatelessWidget {
+  const CustomInfo({
     super.key,
     required this.name,
-    required this.profileImageAsset,
-    required this.description,
+    this.description,
+    this.profileImage,
+    this.post,
+    this.icon,
   });
 
   final String name;
-  final String profileImageAsset;
-  final String description;
+  final String? profileImage;
+  final String? description;
+  final String? post;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +30,14 @@ class Notification extends StatelessWidget {
           CircleAvatar(
             radius: 23.r,
             backgroundColor: AppColors.lightGrey,
-            backgroundImage: AssetImage(profileImageAsset),
+            child: ClipOval(
+              child: AppImage(
+                source: profileImage,
+                width: 46.r,
+                height: 46.r,
+                fallbackIcon: icon ?? Icons.person,
+              ),
+            ),
           ),
           SizedBox(width: 10.w),
           Expanded(
@@ -37,11 +49,18 @@ class Notification extends StatelessWidget {
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
                 ),
-                CustomText(
-                  text: description,
-                  fontSize: 13,
-                  color: AppColors.darkGrey,
-                ),
+                if (post?.trim().isNotEmpty ?? false)
+                  CustomText(
+                    text: post!,
+                    fontSize: 13,
+                    color: AppColors.textPrimary,
+                  ),
+                if (description?.trim().isNotEmpty ?? false)
+                  CustomText(
+                    text: description!,
+                    fontSize: 13,
+                    color: AppColors.darkGrey,
+                  ),
               ],
             ),
           ),

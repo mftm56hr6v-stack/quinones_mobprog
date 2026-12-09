@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class Post {
   Post({
@@ -8,8 +8,8 @@ class Post {
     required this.text,
     required this.likes,
     required this.comments,
-    this.profileImageAsset,
-    this.imageAsset,
+    this.profileImage,
+    this.image,
   });
 
   final String authorName;
@@ -17,8 +17,8 @@ class Post {
   final String text;
   int likes;
   int comments;
-  final String? profileImageAsset;
-  final String? imageAsset;
+  final String? profileImage;
+  final String? image;
 }
 
 class NewsFeedScreen extends StatefulWidget {
@@ -36,8 +36,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       text: 'This is Lansssss!',
       likes: 100,
       comments: 0,
-      profileImageAsset: 'assets/images/pfp1.png',
-      imageAsset: null,
+      profileImage: 'assets/images/pfp1.png',
     ),
     Post(
       authorName: 'Postor Arjay',
@@ -45,8 +44,8 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       text: 'FS Lamborgini urus!',
       likes: 200,
       comments: 0,
-      profileImageAsset: 'assets/images/pfp2.png',
-      imageAsset: 'assets/images/post_image.png',
+      profileImage: 'assets/images/pfp2.png',
+      image: 'assets/images/post_image.png',
     ),
     Post(
       authorName: 'Drake',
@@ -55,7 +54,8 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
           'I just apologized to my refrigerator for opening it 17 times like something new was gonna spawn.',
       likes: 48,
       comments: 6,
-      profileImageAsset: 'assets/images/drake.png',
+      profileImage:
+          'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
     ),
     Post(
       authorName: 'Playboi Carti',
@@ -63,7 +63,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       text: 'my mom said clean my room so i moved to another room',
       likes: 73,
       comments: 12,
-      profileImageAsset: 'assets/images/carti.png',
+      profileImage: 'assets/images/carti.png',
     ),
     Post(
       authorName: 'Kanye West',
@@ -72,7 +72,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
           "I argued with my GPS today. It said turn left. I said don't tell me what to do.",
       likes: 35,
       comments: 9,
-      profileImageAsset: 'assets/images/kanye.png',
+      profileImage: 'assets/images/kanye.png',
     ),
     Post(
       authorName: 'Travis Scott',
@@ -81,7 +81,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
           "bro I waved back at someone who wasn't waving at me. I'm moving countries.",
       likes: 91,
       comments: 4,
-      profileImageAsset: 'assets/images/travis.png',
+      profileImage: 'assets/images/travis.png',
     ),
     Post(
       authorName: 'The Weeknd',
@@ -90,7 +90,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
           'I put my phone on airplane mode and threw it in the air. Now what.',
       likes: 62,
       comments: 8,
-      profileImageAsset: 'assets/images/theweekend.png',
+      profileImage: 'assets/images/theweekend.png',
     ),
     Post(
       authorName: 'Justin Bieber',
@@ -98,7 +98,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       text: 'I sneezed so hard I saw my ancestors. They said go to sleep.',
       likes: 27,
       comments: 3,
-      profileImageAsset: 'assets/images/justin.png',
+      profileImage: 'assets/images/justin.png',
     ),
     Post(
       authorName: 'Bruno Mars',
@@ -107,7 +107,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
           "I accidentally made eye contact with a pigeon and now we're both uncomfortable.",
       likes: 106,
       comments: 15,
-      profileImageAsset: 'assets/images/bruno.png',
+      profileImage: 'assets/images/bruno.png',
     ),
     Post(
       authorName: 'Ariana Grande',
@@ -116,7 +116,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
           "I said I was going to bed early. Anyway, it's 3 AM and I'm reorganizing my entire life.",
       likes: 54,
       comments: 7,
-      profileImageAsset: 'assets/images/ariana.png',
+      profileImage: 'assets/images/ariana.png',
     ),
   ];
 
@@ -145,14 +145,14 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
-        return NewsFeedCard(
+        return PostCard(
           authorName: post.authorName,
           date: post.date,
           text: post.text,
           likes: post.likes,
           comments: post.comments,
-          profileImageAsset: post.profileImageAsset,
-          imageAsset: post.imageAsset,
+          profileImage: post.profileImage,
+          image: post.image,
           onLike: () => _likePost(index),
           onUnlike: () => _unlikePost(index),
           onComment: () => _commentOnPost(index),
